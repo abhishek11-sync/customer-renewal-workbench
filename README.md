@@ -6,7 +6,7 @@
 
 The fictional customer sells B2B subscription software. The Head of Customer Success is the buyer. The Customer Success Manager looks after 40 accounts and can personally intervene with two this week. Renewal dates, usage and support notes currently live in separate spreadsheets. The workbench brings that evidence into one queue so the manager can decide where to spend their time and record a follow-up. Account-owner progress is simulated in the app.
 
-I would use the two slots for **Ember** and **Cove**. Ember renews in seven days and still needs budget approval. Cove has an open critical issue that the manager can help move forward with support, even though adoption is strong and the sponsor is positive. Beacon renews sooner than Cove, so I’d ask its account owner to find another contact and investigate the drop in usage. I’d reconsider if they find a blocker. Atlas has the largest contract and remains in **Routine review** on the starting evidence.
+Ember, Beacon, and Cove start in **Review now**, in that order. With two slots, the Customer Success Manager reviews how soon each account renews, what the evidence shows, and what they can personally move forward this week. Ember needs a budget decision before a renewal in seven days. Beacon renews in 14 days, adoption has dropped, and its sponsor is unreachable. Cove renews in 21 days and has an open critical issue alongside strong adoption and positive sponsor feedback. The queue explains why each account needs attention. The manager decides where to intervene personally and what to delegate.
 
 ## How the rules work
 
