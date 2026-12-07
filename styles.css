@@ -101,3 +101,88 @@ button.icon-button { display:grid; place-items:center; width:40px; height:40px; 
 #help-dialog a { color:var(--primary); }
 #help-count { color:var(--muted); }
 .tutorial-actions { display:flex; gap:8px; justify-content:flex-end; }
+
+/* Phone layout: keep the search and account actions easy to reach. */
+@media (max-width:640px) {
+  .page { padding:18px 12px calc(76px + env(safe-area-inset-bottom)); }
+  header { flex-wrap:wrap; gap:10px 16px; padding-bottom:12px; }
+  .queue-actions { justify-content:flex-start; }
+  .queue-actions button, .c-act button, #detail button, #help-dialog button { min-height:44px; }
+  button.icon-button { width:44px; }
+  .queue-guidance { font-size:13px; line-height:1.5; margin-bottom:12px; }
+  .filterbar { gap:8px 12px; margin-bottom:12px; }
+  .filters { gap:8px 10px; }
+  .filters .field:first-child { grid-column:1/-1; }
+  .filters .ghost { grid-column:auto; align-self:end; min-height:44px; padding-inline:8px; }
+  .filters select, .filters input, #detail select, #detail input[type="date"],
+  #detail input[type="text"], #detail textarea { font-size:16px; min-height:44px; }
+  #count { width:100%; font-size:13px; }
+
+  .list-card { background:transparent; border:0; border-radius:0; overflow:visible; }
+  #list { display:grid; gap:12px; }
+  .row {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-template-areas:"rank prio prio" "main main main"
+      "acv ren ado" "plan plan plan" "act act act";
+    align-items:start;
+    gap:10px 6px;
+    padding:12px;
+    background:var(--lowest);
+    border:1px solid var(--line);
+    border-radius:10px;
+  }
+  .row:hover { background:var(--lowest); }
+  .row:last-child { border-bottom:1px solid var(--line); }
+  .c-rank { justify-self:start; align-self:center; padding-inline:8px; font-size:16px; border-radius:5px; background:var(--low); }
+  .c-prio { justify-self:end; text-align:right; }
+  .c-main p { margin-top:6px; font-size:14px; line-height:20px; }
+  .c-acv, .c-ren, .c-ado { min-width:0; }
+  .c-acv .num { overflow-wrap:anywhere; }
+  .renewal-date { font-size:12px; }
+  .c-plan { text-align:left; }
+  .c-act button { font-size:14px; }
+  #empty { background:var(--lowest); border:1px solid var(--line); border-radius:10px; }
+
+  #detail { padding:16px 14px calc(76px + env(safe-area-inset-bottom)); overscroll-behavior:contain; }
+  #detail .drawer-head { position:sticky; top:0; z-index:1; background:var(--lowest); padding:8px 0 12px; }
+  #detail form button[type="submit"] { width:100%; font-size:14px; }
+  #detail fieldset label { display:flex; align-items:center; gap:8px; min-height:44px; margin:0; }
+  #help-open { bottom:calc(12px + env(safe-area-inset-bottom)); right:12px; }
+}
+
+/* Tablet: cards use two columns when both have room for their evidence. */
+@media (min-width:641px) and (max-width:1100px) {
+  .page { padding:24px clamp(16px, 3vw, 32px) 76px; }
+  .filters { grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+  .list-card { background:transparent; border:0; border-radius:0; overflow:visible; }
+  #list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 350px),1fr)); gap:12px; }
+  .row {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-template-areas:"rank prio prio" "main main main"
+      "acv ren ado" "plan plan plan" "act act act";
+    grid-template-rows:auto 1fr auto auto auto;
+    align-items:start;
+    background:var(--lowest);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px;
+    gap:10px;
+  }
+  .row:hover { background:var(--lowest); }
+  .row:last-child { border-bottom:1px solid var(--line); }
+  .c-rank { justify-self:start; align-self:center; padding-inline:8px; font-size:16px; border-radius:5px; background:var(--low); }
+  .c-prio { justify-self:end; }
+  .c-plan { text-align:left; }
+  .c-act button, .queue-actions button { min-height:44px; }
+  #empty { background:var(--lowest); border:1px solid var(--line); border-radius:10px; }
+}
+@media (max-width:1100px) {
+  #queue { min-width:0; }
+  #help-dialog, #import-dialog { max-height:85dvh; }
+  #csv-file { max-width:100%; }
+}
+@media (max-width:340px) {
+  .filters { grid-template-columns:minmax(0,1fr); }
+  .c-ren .renewal-date { font-size:11px; }
+  #import-dialog, #help-dialog { padding:14px; }
+}
