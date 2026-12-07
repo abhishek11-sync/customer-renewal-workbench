@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renewal Review</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Renewal Review</h1>
+    <div class="queue-actions" role="group" aria-label="Queue actions">
+      <div class="csv-actions">
+        <span class="icon-control">
+          <button type="button" id="import-open" class="secondary icon-button" aria-label="Import account CSV">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 15v5h16v-5 M12 15V3 m-5 5 5-5 5 5"/></svg>
+          </button>
+          <span class="icon-tooltip" aria-hidden="true">Import account CSV</span>
+        </span>
+        <span class="icon-control">
+          <button type="button" id="export" class="secondary icon-button" aria-label="Export current list">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 15v5h16v-5 M12 3v12 m-5-5 5 5 5-5"/></svg>
+          </button>
+          <span class="icon-tooltip" aria-hidden="true">Export current list</span>
+        </span>
+      </div>
+      <button type="button" id="reset" class="secondary"><span aria-hidden="true">&#8634;</span> Reset demo data</button>
+    </div>
+  </header>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <main id="queue" aria-label="Account queue">
+    <p class="queue-guidance">The queue ranks accounts for review. The Customer Success Manager reviews the evidence and decides which accounts to personally intervene with this week based on available free slots.</p>
+    <div class="filterbar">
+      <div class="filters">
+        <div class="field"><label for="search">Find account</label><input id="search" type="search"></div>
+        <div class="field"><label for="sort">Sort by</label>
+          <select id="sort"><option value="priority">Review priority</option><option value="renewal">Earliest renewal</option><option value="name">Account name A–Z</option></select></div>
+        <div class="field"><label for="fp">Priority</label>
+          <select id="fp"><option value="">All priorities</option><option value="0">Review now</option><option value="1">More information needed</option><option value="2">Routine review</option></select></div>
+        <div class="field"><label for="fs">Plan status</label>
+          <select id="fs"><option value="">All accounts</option><option value="none">No plan or note yet</option><option value="has">Has a plan or note</option></select></div>
+        <button type="button" id="clear" class="ghost">Clear filters</button>
+      </div>
+      <p id="count" aria-live="polite"></p>
+    </div>
+    <div class="list-card">
+      <div id="cols" aria-hidden="true"><span>Rank</span><span>Priority</span><span>Account &amp; reason</span><span class="r">ACV</span><span class="r">Renewal</span><span class="r">Adoption</span><span>Plan status</span><span class="r">Action</span></div>
+      <ol id="list"></ol>
+      <div id="empty" hidden>
+        <p>No accounts match these filters. Change the filters, or clear them to see every account.</p>
+        <button type="button" id="clear2" class="secondary">Clear filters</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<section id="detail" aria-labelledby="dh" hidden>
+  <div class="drawer-head">
+    <h2 id="dh" tabindex="-1"></h2>
+    <button type="button" id="close" class="secondary" aria-label="Close account"><span aria-hidden="true">&#10005;</span> Close</button>
+  </div>
+  <div id="dnotice" role="status" aria-live="polite"></div>
+  <div id="facts"></div>
+
+  <h3>Save a follow-up</h3>
+  <div id="errs" class="summary" role="alert" tabindex="-1"></div>
+  <form id="pf" novalidate>
+    <fieldset>
+      <legend>What do you want to record?</legend>
+      <label><input type="radio" name="kind" value="plan" checked> Intervention plan</label>
+      <label><input type="radio" name="kind" value="note"> Information note</label>
+    </fieldset>
+    <div class="plan-only"><label for="type">Intervention type</label><select id="type"></select></div>
+    <div class="plan-only"><label for="action">Specific action (required)</label><textarea id="action" rows="3"></textarea><span class="err" id="e-action"></span></div>
+    <div class="note-only" hidden><label for="missing">What information is missing (required)</label><input id="missing" type="text"><span class="err" id="e-missing"></span></div>
+    <div class="note-only" hidden><label for="check">What needs checking (required)</label><textarea id="check" rows="3"></textarea><span class="err" id="e-check"></span></div>
+    <div><label for="owner" id="owner-label">Owner (required)</label><select id="owner" required aria-describedby="e-owner"></select><span class="err" id="e-owner"></span></div>
+    <div><label for="date">Next follow-up date (required)</label><input id="date" type="date"><span class="err" id="e-date"></span></div>
+    <button type="submit" id="savebtn">Save plan</button>
+  </form>
+
+  <details id="account-update" class="account-update">
+    <summary>Record account update</summary>
+    <form id="uf" aria-label="Record account update" novalidate>
+      <div id="uerrs" class="summary" role="alert" tabindex="-1"></div>
+      <div><label for="ufield">What changed</label>
+        <select id="ufield"><option value="renewalDate">Renewal date</option><option value="value">Annual contract value</option><option value="support">Support status</option><option value="adoption">Adoption reading</option><option value="sponsor">Sponsor feedback</option><option value="progress">Follow-up progress (simulated)</option></select></div>
+      <div id="r-uval"><label for="uval">New value</label><select id="uval"></select></div>
+      <div id="r-unum" hidden><label for="unum" id="unum-label">New adoption % (0 to 100, or type unknown)</label><input id="unum" type="text" inputmode="numeric"><span class="err" id="e-unum"></span></div>
+      <div id="r-udate" hidden><label for="udate">Renewal date (leave blank if unknown)</label><input id="udate" type="date" aria-describedby="e-udate"><span class="err" id="e-udate"></span></div>
+      <div><label for="unote">Note on the update (required)</label><textarea id="unote" rows="2"></textarea><span class="err" id="e-unote"></span></div>
+      <button type="submit">Save update</button>
+    </form>
+  </details>
+</section>
+<dialog id="import-dialog" aria-labelledby="import-title">
+  <h2 id="import-title">Import account CSV</h2>
+  <p>Choose one consolidated CSV. The preview shows what will be added or changed before you apply it.</p>
+  <button type="button" id="template" class="secondary">Download CSV template</button>
+  <p><label for="csv-file">Account CSV file</label> <input type="file" id="csv-file" accept=".csv,text/csv"></p>
+  <p id="import-status" role="status"></p>
+  <div id="import-preview"></div>
+  <button type="button" id="import-apply" disabled>Apply import</button>
+  <button type="button" id="import-close" class="secondary">Close</button>
+</dialog>
+<button type="button" id="help-open" aria-label="Open prototype tutorial" aria-haspopup="dialog" title="Open prototype tutorial">?</button>
+<dialog id="help-dialog" aria-labelledby="help-title">
+  <div class="drawer-head">
+    <h2 id="help-title">How to use Renewal Review</h2>
+    <button type="button" id="help-close" class="secondary">Close</button>
+  </div>
+  <p id="help-count"></p>
+  <section data-help-step>
+    <h3 tabindex="-1">Review the queue</h3>
+    <p>Read the reason beside each account and compare its renewal timing, adoption and contract value. Use the ranking as a starting point, then choose where to personally intervene based on the evidence and the slots you have available. Review now flags documented concerns. More information needed asks you to check for missing evidence or confirm a past renewal. Routine review covers the rest.</p>
+    <p>Use <strong>Find account</strong>, <strong>Priority</strong> and <strong>Plan status</strong> to narrow the list. <strong>Sort by</strong> changes how rows are displayed. The rank still reflects review priority. <strong>Clear filters</strong> restores the full list and keeps your sort.</p>
+  </section>
+  <section data-help-step hidden>
+    <h3 tabindex="-1">Open an account and record an update</h3>
+    <p>Select <strong>Review account</strong> to see risk signals, what needs checking, a hypothesis, a suggested next step and activity. Expand <strong>Record account update</strong>, choose what changed, enter the new value and add a note. <strong>Save update</strong> records it in history and refreshes the priority and rank. Use <strong>Follow-up progress (simulated)</strong> to simulate an owner reporting back. <strong>Close</strong> returns you to the queue.</p>
+    <p>Your saved sample day is <time id="help-sample-day"></time>. To try a renewal-date update that gives Ember 18 days remaining, enter <strong id="help-example-date"></strong>. Renewals use the saved sample day even after a refresh.</p>
+  </section>
+  <section data-help-step hidden>
+    <h3 tabindex="-1">Save a follow-up</h3>
+    <p>Choose <strong>Intervention plan</strong> when the evidence supports an action. Select a type, enter a specific action, assign an owner and set a date. Select <strong>Save plan</strong> to show the manager’s chosen action under <strong>Agreed plan</strong>.</p>
+    <p>Choose <strong>Information note</strong> when you need more evidence. Record what is missing, what to check and by when. Assign an owner if you know who will check. Select <strong>Save information note</strong>. The original evidence and saved follow-up are shown in the account panel.</p>
+  </section>
+  <section data-help-step hidden>
+    <h3 tabindex="-1">Import, export and reset</h3>
+    <p><strong>Import account CSV</strong> opens a file picker and preview. Use <strong>Download CSV template</strong> for headers. Choose which conflicting fields to take from the CSV and select <strong>Apply import</strong> to save. <strong>Close</strong> dismisses the preview without applying it.</p>
+    <p><strong>Export current list</strong> downloads the visible rows in their current order. <strong>Reset demo data</strong> asks for confirmation, clears saved changes and sets the sample day to today.</p>
+  </section>
+  <div class="tutorial-actions">
+    <button type="button" id="help-back" class="secondary">Back</button>
+    <button type="button" id="help-next">Next</button>
+  </div>
+</dialog>
+<script src="accounts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
